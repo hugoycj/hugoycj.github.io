@@ -172,10 +172,88 @@
             text-decoration: underline;
         }
 
-        .project-desc {
+        .project-desc,
+        .publication-summary {
             color: #4a5568;
             line-height: 1.6;
             margin: 0.4rem 0 0.6rem;
+        }
+
+        .project-featured,
+        .project-workflows {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px 28px;
+        }
+
+        .project-workflows {
+            margin-top: 24px;
+        }
+
+        .project-compact {
+            display: grid;
+            grid-template-columns: 112px minmax(0, 1fr);
+            align-items: start;
+            gap: 14px;
+            padding-top: 16px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .project-compact-wide {
+            grid-column: 1 / -1;
+        }
+
+        .project-media {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+        }
+
+        .project-featured .project-media {
+            aspect-ratio: 1200 / 629;
+            object-fit: cover;
+        }
+
+        .project-featured .publication-title {
+            margin: 12px 0 2px;
+            font-size: 1.25rem;
+        }
+
+        .project-compact .publication-title {
+            margin-bottom: 2px;
+        }
+
+        .recent-projects .project-desc a {
+            color: #2c5282;
+        }
+
+        .project-meta {
+            color: #4a5568;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .recent-projects .publication-links {
+            justify-content: flex-start;
+            gap: 6px 8px;
+        }
+
+        .recent-projects .publication-link {
+            flex-wrap: wrap;
+            min-height: 32px;
+        }
+
+        .recent-projects .project-primary {
+            background: #2c5282;
+            border-color: #2c5282;
+            color: #fff;
+        }
+
+        .recent-projects .project-primary:hover {
+            background: #244568;
+            color: #fff;
         }
 
         .about-text + .about-text {
@@ -284,6 +362,32 @@
 
         .publication-link i {
             font-size: 0.8rem;
+        }
+
+        .selected-publications .publications-note {
+            margin-bottom: 20px;
+        }
+
+        .selected-publications .publication-item {
+            display: grid;
+            grid-template-columns: 192px minmax(0, 1fr);
+            align-items: start;
+            gap: 20px;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+        }
+
+        .selected-publications .publication-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .selected-publications .publication-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 0;
+            background: white;
         }
 
         /* Research Interests */
@@ -401,12 +505,35 @@
                 justify-content: center;
             }
 
+            .selected-publications .publication-item {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 12px;
+            }
+
+            .selected-publications .publication-links {
+                justify-content: flex-start;
+            }
+
+            .recent-projects .publication-link {
+                min-height: 44px;
+            }
+
             .os-card {
                 width: calc(50% - 12px);
             }
         }
 
         @media (max-width: 700px) {
+            .project-featured,
+            .project-workflows {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .project-compact {
+                grid-template-columns: clamp(84px, 26vw, 112px) minmax(0, 1fr);
+                gap: 12px;
+            }
+
             .open-source-cards {
                 flex-direction: column;
                 gap: 12px;
@@ -470,7 +597,7 @@
 
         <!-- About Section -->
         <section class="about-section">
-            <h2 class="section-title">About Me</h2>
+            <h2 class="section-title">About</h2>
             <p class="about-text">
                 I am a Senior Member of Technical Staff at AMD. I was previously a Member of Technical Staff at <a href="https://www.worldlabs.ai/" target="_blank" rel="noopener noreferrer">World Labs</a>, which AMD acquired.
                 I study how to turn a few photos or a short video into a place you can move through in real time.
@@ -487,182 +614,218 @@
             </p>
         </section>
 
-        <!-- Recent Projects Section -->
-        <section class="publications-section">
-            <h2 class="section-title">Recent Projects</h2>
-
-            <div class="publication-item">
-                <img src="imgs/Frameboy.jpg" alt="Frameboy project preview" class="publication-image">
-                <div class="publication-content">
-                    <h3 class="publication-title"><a href="https://worldlabs.ai/blog/atlas-realtime" target="_blank">Frameboy: Atlas in Real-time</a></h3>
-                    <p class="publication-venue">World Labs, 2026</p>
-                    <p class="project-desc">
-                        Frameboy is World Labs’ browser demo for exploring AI-generated worlds in real time. An optimized version of Atlas generates one frame at a time and uses the latest camera input for each frame, so users can steer as the world is generated. In internal tests, the model responded in about 70 ms, and the delay from keypress to on-screen response was under 200 ms, including network latency.
-                    </p>
-                    <div class="publication-links">
-                        <a href="https://worldlabs.ai/blog/atlas-realtime" class="publication-link" target="_blank">
-                            <i class="fas fa-globe"></i> Blog
-                        </a>
-                        <a href="https://frameboy.worldlabs.ai/" class="publication-link" target="_blank">
-                            <i class="fas fa-gamepad"></i> Demo
-                        </a>
-                        <a href="https://x.com/theworldlabs/status/2118424455873741028" target="_blank" rel="noopener noreferrer">
-                            <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.fxtwitter.com%2Ftheworldlabs%2Fstatus%2F2118424455873741028&amp;query=%24.tweet.views&amp;label=Views%20%E2%96%B6&amp;logo=x&amp;logoColor=white&amp;color=C8C" alt="Frameboy post views on X" style="height:20px;vertical-align:middle;">
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="publication-item">
-                <img src="imgs/Atlas.jpg" alt="Atlas" class="publication-image">
-                <div class="publication-content">
-                    <h3 class="publication-title"><a href="https://www.worldlabs.ai/blog/atlas" target="_blank">Atlas: A World Model for Spatial Intelligence</a></h3>
-                    <p class="publication-venue">World Labs, 2026</p>
-                    <p class="project-desc">
-                        Atlas is World Labs' omni world model for spatial intelligence. It reconstructs real-world scenes from one to dozens of input images into explicit 3D outputs (point clouds and Gaussian splats) and renders novel views, outperforming specialized state-of-the-art 3D reconstruction models.
-                    </p>
-                    <div class="publication-links">
-                        <a href="https://www.worldlabs.ai/blog/atlas" class="publication-link" target="_blank">
-                            <i class="fas fa-globe"></i> Blog
-                        </a>
-                        <a href="https://atlas.worldlabs.ai/" class="publication-link" target="_blank" rel="noopener noreferrer">
-                            <i class="fas fa-cube" aria-hidden="true"></i> Product
-                        </a>
-                        <a href="https://x.com/theworldlabs/status/2094839756329041984" target="_blank">
-                            <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.fxtwitter.com%2Ftheworldlabs%2Fstatus%2F2094839756329041984&query=%24.tweet.views&label=Views%20%E2%96%B6&logo=x&logoColor=white&color=C8C" alt="Video views" style="height:20px;vertical-align:middle;">
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="publication-item">
-                <img src="imgs/MeshyAutoSplit.jpg" alt="Meshy Auto Split" class="publication-image">
-                <div class="publication-content">
-                    <h3 class="publication-title"><a href="https://www.meshy.ai/blog/auto-split-3d-printing" target="_blank">Meshy Auto Split</a></h3>
-                    <p class="publication-venue">Meshy AI, 2026</p>
-                    <p class="project-desc">
-                        One-click splitting of generated or uploaded 3D models into print-ready parts: structure-aware cuts, watertight capping, auto-arranged build plates, and 3MF export for slicers such as Bambu Studio and OrcaSlicer.
-                    </p>
-                    <div class="publication-links">
-                        <a href="https://www.meshy.ai/blog/auto-split-3d-printing" class="publication-link" target="_blank">
-                            <i class="fas fa-globe"></i> Blog
-                        </a>
-                        <a href="https://x.com/MeshyAI/status/2072940986519748789" target="_blank">
-                            <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.fxtwitter.com%2FMeshyAI%2Fstatus%2F2072940986519748789&query=%24.tweet.views&label=Views%20%E2%96%B6&logo=x&logoColor=white&color=C8C" alt="Video views" style="height:20px;vertical-align:middle;">
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <div class="publication-item">
-                <img src="imgs/KIRI_PBR.jpg" alt="KIRI Engine 4.0 PBR Texture" class="publication-image">
-                <div class="publication-content">
-                    <h3 class="publication-title"><a href="https://www.kiriengine.app/blog/kiri-engine-4.0-release" target="_blank">KIRI Engine 4.0: AI-Powered PBR Texture</a></h3>
-                    <p class="publication-venue">KIRI Innovations, 2025</p>
-                    <p class="project-desc">
-                        Diffusion-based PBR material generation for photogrammetry scans in KIRI Engine 4.0. Instead of a single baked color texture, scans export with physically based materials (albedo, roughness, normal, and displacement maps), so captured objects render realistically under any lighting.
-                    </p>
-                    <div class="publication-links">
-                        <a href="https://www.kiriengine.app/blog/kiri-engine-4.0-release" class="publication-link" target="_blank">
-                            <i class="fas fa-globe"></i> Blog
-                        </a>
-                        <a href="https://www.youtube.com/watch?v=lusn-GDjRWU" target="_blank">
-                            <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Freturnyoutubedislikeapi.com%2Fvotes%3FvideoId%3Dlusn-GDjRWU&query=%24.viewCount&label=Views%20%E2%96%B6&logo=youtube&logoColor=white&color=C8C" alt="Video views" style="height:20px;vertical-align:middle;">
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="publication-item">
-                <img src="imgs/KIRI_LiDAR.jpg" alt="KIRI Engine LiDAR Enhancement" class="publication-image">
-                <div class="publication-content">
-                    <h3 class="publication-title"><a href="https://www.kiriengine.app/blog/kiri-engine-3.14-release" target="_blank">KIRI Engine 3.14: AI-Enhanced LiDAR Scene Scan</a></h3>
-                    <p class="publication-venue">KIRI Innovations, 2025</p>
-                    <p class="project-desc">
-                        Refines raw iPhone/iPad LiDAR scene scans with learned priors. Backed by <a href="https://github.com/Stable-X/StableNormal" target="_blank">StableNormal</a> for surface normal estimation, PromptDA for metric depth refinement, and <a href="https://github.com/hugoycj/light-hloc" target="_blank">Light-hloc</a> for camera pose refinement, it drastically improves the resolution, density, and metric accuracy of the depth maps, yielding sharper edges and clean low-texture surfaces.
-                    </p>
-                    <div class="publication-links">
-                        <a href="https://www.kiriengine.app/blog/kiri-engine-3.14-release" class="publication-link" target="_blank">
-                            <i class="fas fa-globe"></i> Blog
-                        </a>
-                        <a href="https://youtu.be/9jTCKewoPTI" target="_blank">
-                            <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Freturnyoutubedislikeapi.com%2Fvotes%3FvideoId%3D9jTCKewoPTI&query=%24.viewCount&label=Views%20%E2%96%B6&logo=youtube&logoColor=white&color=C8C" alt="Video views" style="height:20px;vertical-align:middle;">
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-                        <div class="publication-item">
-                <img src="imgs/KIRI_3DGStoMesh2.jpg" alt="KIRI Engine 3DGS to Mesh 2.0" class="publication-image">
-                <div class="publication-content">
-                    <h3 class="publication-title"><a href="https://kiri-innovation.github.io/3DGStoMesh2/" target="_blank">KIRI Engine 3.12: 3DGS to Mesh 2.0</a></h3>
-                    <p class="publication-venue">KIRI Innovations, 2024</p>
-                    <p class="project-desc">
-                        Backed by <a href="https://github.com/Stable-X/StableDelight" target="_blank">StableDelight</a> and <a href="https://github.com/Stable-X/StableNormal" target="_blank">StableNormal</a>. Predicted surface normals and specular reflection removal regularize the surface during mesh extraction, eliminating the holes and defects that shiny and transparent regions cause in 3DGS, and delivering clean, watertight meshes on par with professional 3D scanners.
-                    </p>
-                    <div class="publication-links">
-                        <a href="https://kiri-innovation.github.io/3DGStoMesh2/" class="publication-link" target="_blank">
-                            <i class="fas fa-globe"></i> Blog
-                        </a>
-                        <a href="https://www.youtube.com/watch?v=88X81MYZl8k" target="_blank">
-                            <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Freturnyoutubedislikeapi.com%2Fvotes%3FvideoId%3D88X81MYZl8k&query=%24.viewCount&label=Views%20%E2%96%B6&logo=youtube&logoColor=white&color=C8C" alt="Video views" style="height:20px;vertical-align:middle;">
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="publication-item">
-                <img src="imgs/KIRI_3DGStoMesh1.jpg" alt="KIRI Engine 3DGS to Mesh 1.0" class="publication-image">
-                <div class="publication-content">
-                    <h3 class="publication-title"><a href="https://www.kiriengine.app/blog/announcement/3dgs-to-mesh-convert-visualizations-to-obj" target="_blank">KIRI Engine: 3DGS to Mesh 1.0</a></h3>
-                    <p class="publication-venue">KIRI Innovations, 2024</p>
-                    <p class="project-desc">
-                        The first app feature to convert 3D Gaussian Splatting scans into meshes. Backed by <a href="https://github.com/GAP-LAB-CUHK-SZ/GauStudio" target="_blank">GauStudio</a> and <a href="https://github.com/hugoycj/2.5d-gaussian-splatting" target="_blank">2.5D Gaussian Splatting</a>: surface meshes are reconstructed from depth rendered by the trained splat and exported as OBJ alongside the native PLY, making 3DGS captures usable in standard 3D pipelines.
-                    </p>
-                    <div class="publication-links">
-                        <a href="https://www.kiriengine.app/blog/announcement/3dgs-to-mesh-convert-visualizations-to-obj" class="publication-link" target="_blank">
-                            <i class="fas fa-globe"></i> Blog
-                        </a>
-                        <a href="https://www.youtube.com/watch?v=6dPBaV6M9u4" target="_blank">
-                            <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Freturnyoutubedislikeapi.com%2Fvotes%3FvideoId%3D6dPBaV6M9u4&query=%24.viewCount&label=Views%20%E2%96%B6&logo=youtube&logoColor=white&color=C8C" alt="Video views" style="height:20px;vertical-align:middle;">
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-
-                    </section>
-
-        <!-- Publications Section -->
-        <section class="publications-section">
-            <h2 class="section-title">Selected Publications</h2>
+        <!-- Technical Reports Section -->
+        <section class="publications-section selected-publications" id="technical-reports">
+            <h2 class="section-title">Technical Reports</h2>
             <p class="publications-note">
                 (* indicates equal contribution, ‡ means corresponding author)
             </p>
 
-            <div class="publication-item">
-                <img src="imgs/Omni123.png" alt="Omni123" class="publication-image">
+            <div class="publication-item" id="atlas-report">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="imgs/AtlasReport-wide.jpg" width="1280" height="540">
+                    <img src="imgs/AtlasReport.jpg" width="560" height="432" alt="Atlas technical report cover alongside a sequence of synthesized camera views" class="publication-image" loading="lazy" decoding="async">
+                </picture>
+                <div class="publication-content">
+                    <h3 class="publication-title">Atlas: Autoregressive View Synthesis from Reconstruction to Generation</h3>
+                    <p class="publication-venue">Technical Report, 2026</p>
+                    <p class="publication-authors">
+                        Atlas Team · <strong>Chongjie Ye</strong> (core contributor)
+                    </p>
+                    <p class="publication-summary">Atlas uses one autoregressive diffusion model to synthesize consistent views frame by frame, from reconstructing densely observed scenes to generating worlds from text.</p>
+                    <div class="publication-links">
+                        <a href="https://arxiv.org/abs/2612.12474" class="publication-link" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-file-pdf"></i> Paper
+                        </a>
+                        <a href="https://worldlabs.ai/blog/atlas-paper" class="publication-link" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-globe"></i> Project Page
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="publication-item" id="omni123">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="imgs/Omni123-wide.jpg" width="1320" height="516">
+                    <img src="imgs/Omni123-thumbnail.jpg" width="800" height="456" alt="Omni123 generates an image and matching 3D shape of a gummy bear driving a car, and in a separate example edits a 3D ghost to wear a kimono and ride a skateboard" class="publication-image" loading="lazy" decoding="async">
+                </picture>
                 <div class="publication-content">
                     <h3 class="publication-title">Omni123: Exploring 3D Native Foundation Models with Limited 3D Data by Unifying Text to 2D and 3D Generation</h3>
                     <p class="publication-venue">Technical Report, 2026</p>
                     <p class="publication-authors">
-                        <strong>Chongjie Ye</strong>, Cheng Cao, Chuanyu Pan, Yiming Hao, Yihao Zhi, Yuanming Hu, Xiaoguang Han‡
+                        <strong>Chongjie Ye*</strong>, Yiming Hao*, Cheng Cao, Chuanyu Pan, Yihao Zhi, Yuanming Hu, Xiaoguang Han‡
                     </p>
+                    <p class="publication-summary">Omni123 uses consistency between images and shapes to train a joint text-to-image and text-to-3D model with abundant 2D imagery and limited 3D data, then fine-tunes it for text-guided editing directly in 3D.</p>
                     <div class="publication-links">
                         <a href="https://arxiv.org/abs/2604.02289" class="publication-link" target="_blank">
                             <i class="fas fa-file-pdf"></i> Paper
+                        </a>
+                        <a href="https://omniweave123.github.io/Omni123/" class="publication-link" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-globe"></i> Project Page
                         </a>
                     </div>
                 </div>
             </div>
 
             <div class="publication-item">
-                <img src="imgs/ForeHOI.png" alt="ForeHOI" class="publication-image">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="imgs/TaskPart-wide.jpg" width="1320" height="516">
+                    <img src="imgs/TaskPart.jpg" width="800" height="456" alt="The same car mesh is decomposed into different parts for surface editing and for articulation" class="publication-image" loading="lazy" decoding="async">
+                </picture>
+                <div class="publication-content">
+                    <h3 class="publication-title">TaskPart: Downstream-Oriented Part Decomposition of 3D Assets</h3>
+                    <p class="publication-venue">Technical Report, 2026</p>
+                    <p class="publication-authors">
+                        Jiahao Chang, <strong>Chongjie Ye</strong>, Chuanyu Pan, Bowen Zhao, Hieu T. Nguyen, Yuanming Hu, Xiaoguang Han‡
+                    </p>
+                    <p class="publication-summary">TaskPart uses rules for editing, rigging, or printing to decide how to split the same 3D asset and generate the complete geometry of each part.</p>
+                    <div class="publication-links">
+                        <a href="https://arxiv.org/abs/2612.11164" class="publication-link" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-file-pdf"></i> Paper
+                        </a>
+                        <a href="https://jiahao620.github.io/TaskPart/" class="publication-link" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-globe"></i> Project Page
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="publication-item">
+                <picture>
+                    <source media="(max-width: 768px)" type="image/webp" srcset="imgs/GauStudio-wide.webp" width="1320" height="516">
+                    <img src="imgs/GauStudio-thumbnail.jpg" width="800" height="456" alt="Captured views of a yellow wheel loader and its mesh extracted with GauS, with and without texture in the wide figure" class="publication-image" loading="lazy" decoding="async">
+                </picture>
+                <div class="publication-content">
+                    <h3 class="publication-title">GauStudio: A Modular Framework for 3D Gaussian Splatting and Beyond</h3>
+                    <p class="publication-venue">Technical Report, 2024</p>
+                    <p class="publication-authors">
+                        <strong>Chongjie Ye*</strong>, Yinyu Nie*, Jiahao Chang*, Yuantao Chen, Yihao Zhi, Xiaoguang Han‡
+                    </p>
+                    <p class="publication-summary">GauStudio provides interchangeable components for Gaussian splatting, including separate foreground and sky models for cleaner outdoor views and mesh extraction without fine-tuning.</p>
+                    <div class="publication-links">
+                        <a href="https://arxiv.org/abs/2403.19632" class="publication-link" target="_blank">
+                            <i class="fas fa-file-pdf"></i> Paper
+                        </a>
+                        <a href="https://github.com/GAP-LAB-CUHK-SZ/GauStudio"  target="_blank">
+                            <img src="https://img.shields.io/github/stars/GAP-LAB-CUHK-SZ/GauStudio?label=Stars%20%E2%98%85&logo=github&color=C8C" alt="GitHub Stars" style="height:20px;vertical-align:middle;">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="publications-section recent-projects" id="recent-projects">
+            <h2 class="section-title">Products</h2>
+
+            <div class="project-featured">
+                <article>
+                    <img src="imgs/Frameboy.jpg" width="660" height="371" alt="Frameboy's handheld-console artwork showing a generated street" class="project-media" decoding="async">
+                    <h3 class="publication-title">Frameboy: Atlas in Real-time</h3>
+                    <p class="project-meta">World Labs · 2026</p>
+                    <p class="project-desc">Steer through AI-generated worlds in your browser. Atlas uses the latest camera input on every generated frame, so the world responds as you move.</p>
+                    <div class="publication-links">
+                        <a href="https://frameboy.worldlabs.ai/" class="publication-link project-primary" target="_blank" rel="noopener noreferrer">Play Frameboy</a>
+                        <a href="https://worldlabs.ai/blog/atlas-realtime" class="publication-link" target="_blank" rel="noopener noreferrer">Announcement</a>
+                        <a href="https://x.com/theworldlabs/status/2118424455873741028" class="publication-link" target="_blank" rel="noopener noreferrer">
+                            X post
+                            <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.fxtwitter.com%2Ftheworldlabs%2Fstatus%2F2118424455873741028&amp;query=%24.tweet.views&amp;label=Views%20%E2%96%B6&amp;logo=x&amp;logoColor=white&amp;color=C8C" alt="Frameboy post views" height="18">
+                        </a>
+                    </div>
+                </article>
+
+                <article>
+                    <img src="imgs/Atlas.jpg" width="1200" height="629" alt="Atlas artwork of a figure holding a cloud-filled globe" class="project-media" decoding="async">
+                    <h3 class="publication-title">Atlas: A World Model for Spatial Intelligence</h3>
+                    <p class="project-meta">World Labs · 2026</p>
+                    <p class="project-desc">Atlas generates camera-controlled views and reconstructs real scenes from photos, with explicit 3D outputs including point clouds and Gaussian splats.</p>
+                    <div class="publication-links">
+                        <a href="https://atlas.worldlabs.ai/" class="publication-link project-primary" target="_blank" rel="noopener noreferrer">Open Atlas</a>
+                        <a href="https://www.worldlabs.ai/blog/atlas" class="publication-link" target="_blank" rel="noopener noreferrer">Overview</a>
+                        <a href="#atlas-report" class="publication-link">Tech report</a>
+                        <a href="https://x.com/theworldlabs/status/2094839756329041984" class="publication-link" target="_blank" rel="noopener noreferrer">
+                            X post
+                            <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.fxtwitter.com%2Ftheworldlabs%2Fstatus%2F2094839756329041984&amp;query=%24.tweet.views&amp;label=Views%20%E2%96%B6&amp;logo=x&amp;logoColor=white&amp;color=C8C" alt="Atlas post views" height="18">
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="project-workflows">
+                <article class="project-compact">
+                    <img src="imgs/MeshyAutoSplit.jpg" width="1200" height="675" alt="A dinosaur skeleton split into separate 3D-printable components" class="project-media" loading="lazy" decoding="async">
+                    <div>
+                        <h3 class="publication-title">Meshy: Auto Split</h3>
+                        <p class="project-meta">Meshy AI · 2026</p>
+                        <p class="project-desc">Split a 3D model into watertight parts, arrange them on build plates, and export a slicer-ready 3MF file.</p>
+                        <div class="publication-links">
+                            <a href="https://www.meshy.ai/blog/auto-split-3d-printing" class="publication-link" target="_blank" rel="noopener noreferrer">Release</a>
+                            <a href="https://x.com/MeshyAI/status/2072940986519748789" class="publication-link" target="_blank" rel="noopener noreferrer">
+                                X post
+                                <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.fxtwitter.com%2FMeshyAI%2Fstatus%2F2072940986519748789&amp;query=%24.tweet.views&amp;label=Views%20%E2%96%B6&amp;logo=x&amp;logoColor=white&amp;color=C8C" alt="Meshy post views" height="18" loading="lazy">
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-compact">
+                    <img src="imgs/KIRI_LiDAR-preview.jpg" width="600" height="338" alt="Enhanced LiDAR reconstruction showing shelves, bottles, and countertops" class="project-media" loading="lazy" decoding="async">
+                    <div>
+                        <h3 class="publication-title">KIRI Engine 3.14: Enhanced LiDAR Scans</h3>
+                        <p class="project-meta">KIRI Innovations · 2025</p>
+                        <p class="project-desc">Refine iPhone and iPad LiDAR scans with <a href="https://github.com/Stable-X/StableNormal" target="_blank" rel="noopener noreferrer">StableNormal</a> for normals, PromptDA for metric depth, and <a href="https://github.com/hugoycj/light-hloc" target="_blank" rel="noopener noreferrer">Light-hloc</a> for camera poses.</p>
+                        <div class="publication-links">
+                            <a href="https://www.kiriengine.app/blog/kiri-engine-3.14-release" class="publication-link" target="_blank" rel="noopener noreferrer">Release</a>
+                            <a href="https://youtu.be/9jTCKewoPTI" class="publication-link" target="_blank" rel="noopener noreferrer">
+                                Video
+                                <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Freturnyoutubedislikeapi.com%2Fvotes%3FvideoId%3D9jTCKewoPTI&amp;query=%24.viewCount&amp;label=Views%20%E2%96%B6&amp;logo=youtube&amp;logoColor=white&amp;color=C8C" alt="LiDAR video views" height="18" loading="lazy">
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-compact project-compact-wide">
+                    <img src="imgs/KIRI_3DGStoMesh2.jpg" width="1200" height="675" alt="A dinosaur scan comparing meshes extracted by the 1.0 and 2.0 releases" class="project-media" loading="lazy" decoding="async">
+                    <div>
+                        <h3 class="publication-title">KIRI Engine: 3DGS to Mesh</h3>
+                        <p class="project-meta">KIRI Innovations · 2024</p>
+                        <p class="project-desc">I collaborated on the original OBJ mesh export, based on <a href="https://github.com/GAP-LAB-CUHK-SZ/GauStudio" target="_blank" rel="noopener noreferrer">GauStudio</a> and <a href="https://github.com/hugoycj/2.5d-gaussian-splatting" target="_blank" rel="noopener noreferrer">2.5D Gaussian Splatting</a>. Version 2.0 uses <a href="https://github.com/Stable-X/StableNormal" target="_blank" rel="noopener noreferrer">StableNormal</a> and <a href="https://github.com/Stable-X/StableDelight" target="_blank" rel="noopener noreferrer">StableDelight</a> to reduce mesh artifacts on reflective surfaces.</p>
+                        <div class="publication-links">
+                            <a href="https://www.kiriengine.app/blog/announcement/3dgs-to-mesh-convert-visualizations-to-obj" class="publication-link" target="_blank" rel="noopener noreferrer">1.0 release</a>
+                            <a href="https://www.youtube.com/watch?v=6dPBaV6M9u4" class="publication-link" target="_blank" rel="noopener noreferrer">
+                                1.0 video
+                                <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Freturnyoutubedislikeapi.com%2Fvotes%3FvideoId%3D6dPBaV6M9u4&amp;query=%24.viewCount&amp;label=Views%20%E2%96%B6&amp;logo=youtube&amp;logoColor=white&amp;color=C8C" alt="Mesh 1.0 video views" height="18" loading="lazy">
+                            </a>
+                            <a href="https://kiri-innovation.github.io/3DGStoMesh2/" class="publication-link" target="_blank" rel="noopener noreferrer">2.0 showcase</a>
+                            <a href="https://www.youtube.com/watch?v=88X81MYZl8k" class="publication-link" target="_blank" rel="noopener noreferrer">
+                                2.0 video
+                                <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Freturnyoutubedislikeapi.com%2Fvotes%3FvideoId%3D88X81MYZl8k&amp;query=%24.viewCount&amp;label=Views%20%E2%96%B6&amp;logo=youtube&amp;logoColor=white&amp;color=C8C" alt="Mesh 2.0 video views" height="18" loading="lazy">
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Selected Papers Section -->
+        <section class="publications-section selected-publications" id="selected-publications">
+            <h2 class="section-title">Selected Papers</h2>
+            <p class="publications-note">
+                (* indicates equal contribution, ‡ means corresponding author)
+            </p>
+
+            <div class="publication-item" id="forehoi">
+                <picture>
+                    <source media="(max-width: 768px)" type="image/webp" srcset="imgs/ForeHOI-wide.webp" width="1320" height="516">
+                    <img src="imgs/ForeHOI-thumbnail.jpg" width="800" height="456" alt="Illustrated handheld video frames and the corresponding completed 2D masks and 3D object geometry predicted together" class="publication-image" loading="lazy" decoding="async">
+                </picture>
                 <div class="publication-content">
                     <h3 class="publication-title">ForeHOI: Feed-forward 3D Object Reconstruction from Daily Hand-Object Interaction Videos</h3>
                     <p class="publication-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026</p>
                     <p class="publication-authors">
                         Yuantao Chen*, Jiahao Chang*, <strong>Chongjie Ye</strong>, Chaoran Zhang, Zhaojie Fang, Chenghong Li‡, Xiaoguang Han‡
                     </p>
+                    <p class="publication-summary">ForeHOI reconstructs objects occluded by hands from monocular video in about a minute by jointly completing their 2D masks and 3D shapes.</p>
                     <div class="publication-links">
                         <a href="https://arxiv.org/abs/2602.06226" class="publication-link" target="_blank">
                             <i class="fas fa-file-pdf"></i> Paper
@@ -681,13 +844,17 @@
             </div>
 
             <div class="publication-item">
-                <img src="imgs/TexSpot.jpg" alt="TexSpot" class="publication-image">
+                <picture>
+                    <source media="(max-width: 768px)" type="image/webp" srcset="imgs/TexSpot-wide.webp" width="1320" height="516">
+                    <img src="imgs/TexSpot-thumbnail.jpg" width="800" height="456" alt="Matched before-and-after details of TexSpot refining the textures of stone and wood on a building facade" class="publication-image" loading="lazy" decoding="async">
+                </picture>
                 <div class="publication-content">
                     <h3 class="publication-title">TexSpot: 3D Texture Enhancement with Spatially-uniform Point Latent Representation</h3>
                     <p class="publication-venue">SIGGRAPH Asia 2026</p>
                     <p class="publication-authors">
                         Ziteng Lu*, Yushuang Wu*, <strong>Chongjie Ye</strong>, Yuda Qiu, Jing Shao, Xiaoyang Guo, Jiaqing Zhou, Tianlei Hu, Kun Zhou, Xiaoguang Han
                     </p>
+                    <p class="publication-summary">TexSpot uses a 3D representation of local texture patches to guide diffusion, sharpening fine details while keeping textures consistent across viewpoints.</p>
                     <div class="publication-links">
                         <a href="https://arxiv.org/abs/2602.12157" class="publication-link" target="_blank">
                             <i class="fas fa-file-pdf"></i> Paper
@@ -703,13 +870,17 @@
             </div>
 
             <div class="publication-item">
-                <img src="imgs/ReconViaGen.png" alt="ReconViaGen" class="publication-image">
+                <picture>
+                    <source media="(max-width: 768px)" type="image/webp" srcset="imgs/ReconViaGen-wide.webp" width="1320" height="516">
+                    <img src="imgs/ReconViaGen-thumbnail.jpg" width="800" height="456" alt="Sparse views of a model building guide generation of its coarse geometry and textured mesh" class="publication-image" loading="lazy" decoding="async">
+                </picture>
                 <div class="publication-content">
                     <h3 class="publication-title">ReconViaGen: Towards Accurate Multi-view 3D Object Reconstruction via Generation</h3>
                     <p class="publication-venue">International Conference on Learning Representations (ICLR), 2026</p>
                     <p class="publication-authors">
                         Jiahao Chang<sup>*</sup>, <strong>Chongjie Ye<sup>*</sup></strong>, Yushuang Wu, Yuantao Chen, Yidan Zhang, Zhongjin Luo, Chenghong Li, Yihao Zhi, Xiaoguang Han<sup>‡</sup>
                     </p>
+                    <p class="publication-summary">ReconViaGen guides 3D diffusion with geometric cues from a few photos, completing unseen surfaces while keeping the reconstructed shape and details consistent with the observed views.</p>
                     <div class="publication-links">
                         <a href="https://arxiv.org/abs/2510.23306" class="publication-link" target="_blank">
                             <i class="fas fa-file-pdf"></i> Paper
@@ -728,13 +899,17 @@
             </div>
 
             <div class="publication-item">
-                <img src="imgs/Hi3DGen.png" alt="Hi3DGen" class="publication-image">
+                <picture>
+                    <source media="(max-width: 768px)" type="image/webp" srcset="imgs/Hi3DGen-wide.webp" width="1320" height="516">
+                    <img src="imgs/Hi3DGen-thumbnail.jpg" width="800" height="456" alt="An image of an astronaut figurine, its estimated surface normals, and the resulting detailed 3D mesh" class="publication-image" loading="lazy" decoding="async">
+                </picture>
                 <div class="publication-content">
                     <h3 class="publication-title">Hi3DGen: High-fidelity 3D Geometry Generation from Images via Normal Bridging</h3>
                     <p class="publication-venue">International Conference on Computer Vision (ICCV), 2025</p>
                     <p class="publication-authors">
                         <strong>Chongjie Ye*</strong>, Yushuang Wu*, Ziteng Lu, Jiahao Chang, Xiaoyang Guo, Jiaqing Zhou, Hao Zhao, Xiaoguang Han‡
                     </p>
+                    <p class="publication-summary">Hi3DGen estimates surface normals from an image and uses them to guide 3D diffusion, producing meshes with finer geometric detail.</p>
                     <div class="publication-links">
                         <a href="https://arxiv.org/pdf/2503.22236" class="publication-link" target="_blank">
                             <i class="fas fa-file-pdf"></i> Paper
@@ -752,14 +927,18 @@
                 </div>
             </div>
 
-            <div class="publication-item">
-                <img src="imgs/Stable-Sim2Real.png" alt="Stable-Sim2Real" class="publication-image">
+            <div class="publication-item" id="stable-sim2real">
+                <picture>
+                    <source media="(max-width: 768px)" type="image/webp" srcset="imgs/Stable-Sim2Real-wide.webp" width="1320" height="516">
+                    <img src="imgs/Stable-Sim2Real-thumbnail.jpg" width="800" height="456" alt="A real bookshelf scan with reconstructions from models trained with and without simulated data, plus CAD, simulated, and real table point clouds in the wide figure" class="publication-image" loading="lazy" decoding="async">
+                </picture>
                 <div class="publication-content">
                     <h3 class="publication-title">Stable-Sim2Real: Exploring Simulation of Real-Captured 3D Data with Two-Stage Depth Diffusion</h3>
                     <p class="publication-venue">International Conference on Computer Vision (ICCV), 2025 (Highlight)</p>
                     <p class="publication-authors">
                         Mutian Xu, <strong>Chongjie Ye</strong>, Haolin Liu, Yushuang Wu, Jiahao Chang, Xiaoguang Han‡
                     </p>
+                    <p class="publication-summary">Stable-Sim2Real uses two stages of diffusion to make synthetic depth resemble real sensor captures, first learning the overall differences and then refining unrealistic regions.</p>
                     <div class="publication-links">
                         <a href="https://arxiv.org/abs/2507.23483" class="publication-link" target="_blank">
                             <i class="fas fa-file-pdf"></i> Paper
@@ -775,13 +954,17 @@
             </div>
 
             <div class="publication-item">
-                <img src="imgs/StableNormal.jpg" alt="StableNormal" class="publication-image">
+                <picture>
+                    <source media="(max-width: 768px)" type="image/webp" srcset="imgs/StableNormal-wide.webp" width="1320" height="516">
+                    <img src="imgs/StableNormal-thumbnail.jpg" width="800" height="456" alt="A brightly lit marquee sign and its estimated surface normals, with a comparison to DSINE in the wide figure" class="publication-image" loading="lazy" decoding="async">
+                </picture>
                 <div class="publication-content">
                     <h3 class="publication-title">StableNormal: Reducing Diffusion Variance for Stable and Sharp Normal</h3>
                     <p class="publication-venue">SIGGRAPH Asia 2024 (ACM Transactions on Graphics)</p>
                     <p class="publication-authors">
                         <strong>Chongjie Ye*</strong>, Lingteng Qiu*, Xiaodong Gu, Qi Zuo, Yushuang Wu, Zilong Dong, Liefeng Bo, Yuliang Xiu‡, Xiaoguang Han‡
                     </p>
+                    <p class="publication-summary">StableNormal combines a reliable one-step prediction with semantic refinement to estimate sharp surface normals from images and videos without averaging multiple diffusion samples.</p>
                     <div class="publication-links">
                         <a href="https://arxiv.org/pdf/2406.16864" class="publication-link" target="_blank">
                             <i class="fas fa-file-pdf"></i> Paper
@@ -800,32 +983,17 @@
             </div>
 
             <div class="publication-item">
-                <img src="imgs/GauStudio.jpg" alt="GauStudio" class="publication-image">
-                <div class="publication-content">
-                    <h3 class="publication-title">GauStudio: A Modular Framework for 3D Gaussian Splatting and Beyond</h3>
-                    <p class="publication-venue">Technical Report, 2024</p>
-                    <p class="publication-authors">
-                        <strong>Chongjie Ye*</strong>, Yinyu Nie*, Jiahao Chang*, Yuantao Chen, Yihao Zhi, Xiaoguang Han‡
-                    </p>
-                    <div class="publication-links">
-                        <a href="https://arxiv.org/abs/2403.19319" class="publication-link" target="_blank">
-                            <i class="fas fa-file-pdf"></i> Paper
-                        </a>
-                        <a href="https://github.com/GAP-LAB-CUHK-SZ/GauStudio"  target="_blank">
-                            <img src="https://img.shields.io/github/stars/GAP-LAB-CUHK-SZ/GauStudio?label=Stars%20%E2%98%85&logo=github&color=C8C" alt="GitHub Stars" style="height:20px;vertical-align:middle;">
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="publication-item">
-                <img src="imgs/LASA.png" alt="LASA" class="publication-image">
+                <picture>
+                    <source media="(max-width: 768px)" type="image/webp" srcset="imgs/LASA-wide.webp" width="1320" height="516">
+                    <img src="imgs/LASA-thumbnail.jpg" width="800" height="388" alt="An entire scanned game room alongside the 3D objects reconstructed by DisCo, including the pool table and seating" class="publication-image" loading="lazy" decoding="async">
+                </picture>
                 <div class="publication-content">
                     <h3 class="publication-title">LASA: Instance Reconstruction from Real Scans using A Large-scale Aligned Shape Annotation Dataset</h3>
                     <p class="publication-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2024</p>
                     <p class="publication-authors">
                         Haolin Liu*, <strong>Chongjie Ye*</strong>, Yinyu Nie, Yingfan He, Xiaoguang Han‡
                     </p>
+                    <p class="publication-summary">LASA pairs 920 scanned indoor scenes with 10,412 artist-aligned CAD models, supporting object reconstruction from scans and occupancy-guided 3D detection.</p>
                     <div class="publication-links">
                         <a href="https://arxiv.org/abs/2312.12418" class="publication-link" target="_blank">
                             <i class="fas fa-file-pdf"></i> Paper
@@ -844,13 +1012,17 @@
             </div>
 
             <div class="publication-item">
-                <img src="imgs/MVImgNet.png" alt="MVImgNet" class="publication-image">
+                <picture>
+                    <source media="(max-width: 768px)" type="image/webp" srcset="imgs/MVImgNet-wide.webp" width="1320" height="516">
+                    <img src="imgs/MVImgNet-thumbnail.jpg" width="800" height="456" alt="Examples of different objects captured from multiple viewpoints in the MVImgNet dataset, with camera poses, a foreground mask, and an example point cloud" class="publication-image" loading="lazy" decoding="async">
+                </picture>
                 <div class="publication-content">
                     <h3 class="publication-title">MVImgNet: A Large-scale Dataset of Multi-view Images</h3>
                     <p class="publication-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2023</p>
                     <p class="publication-authors">
                         Xianggang Yu*, Mutian Xu*†, Yidan Zhang*, Haolin Liu*, <strong>Chongjie Ye*</strong>, Yushuang Wu, Zizheng Yan, Chenming Zhu, Zhangyang Xiong, Tianyou Liang, Guanying Chen, Shuguang Cui, Xiaoguang Han‡
                     </p>
+                    <p class="publication-summary">MVImgNet is a dataset of 6.5 million frames from 219,188 videos of real-world objects across 238 categories, with annotations such as camera poses, object masks, and point clouds.</p>
                     <div class="publication-links">
                         <a href="https://gap-lab-cuhk-sz.github.io/MVImgNet/" class="publication-link" target="_blank">
                             <i class="fas fa-globe"></i> Project Page
@@ -858,15 +1030,14 @@
                     </div>
                 </div>
             </div>
-
         </section>
 
-        <!-- Blog Posts Section -->
+        <!-- Writing Section -->
         <section class="publications-section">
-            <h2 class="section-title">Blog Posts</h2>
+            <h2 class="section-title">Writing</h2>
 
             <div class="publication-item">
-                <img src="imgs/NeuralObjects.jpg" alt="Neural Objects" class="publication-image">
+                <img src="imgs/NeuralObjects.jpg" width="1200" height="479" alt="Neural Objects" class="publication-image" loading="lazy" decoding="async">
                 <div class="publication-content">
                     <h3 class="publication-title"><a href="/blog/neural-objects/">Neural Objects: The Missing Abstraction in World Models</a></h3>
                     <p class="publication-venue">March 2026</p>
@@ -887,9 +1058,9 @@
             
         </section>
 
-        <!-- Open Source Projects Section -->
+        <!-- Open Source Section -->
         <section class="publications-section">
-            <h2 class="section-title">Open Source Projects</h2>
+            <h2 class="section-title">Open Source</h2>
             <div class="open-source-cards">
                 <div class="os-card">
                     <div class="os-card-header">

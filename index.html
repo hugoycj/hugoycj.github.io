@@ -192,7 +192,7 @@
 
         .project-compact {
             display: grid;
-            grid-template-columns: 112px minmax(0, 1fr);
+            grid-template-columns: clamp(112px, 30%, 140px) minmax(0, 1fr);
             align-items: start;
             gap: 14px;
             padding-top: 16px;
@@ -370,11 +370,11 @@
 
         .selected-publications .publication-item {
             display: grid;
-            grid-template-columns: 192px minmax(0, 1fr);
+            grid-template-columns: clamp(216px, 30%, 288px) minmax(0, 1fr);
             align-items: start;
-            gap: 20px;
-            margin-bottom: 16px;
-            padding-bottom: 16px;
+            gap: 16px;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
         }
 
         .selected-publications .publication-item:last-child {
@@ -388,6 +388,19 @@
             height: auto;
             margin: 0;
             background: white;
+        }
+
+        .selected-publications .publication-content {
+            line-height: 1.45;
+        }
+
+        .selected-publications :is(.publication-title, .publication-venue, .publication-authors) {
+            margin-bottom: 4px;
+        }
+
+        .selected-publications .publication-summary {
+            line-height: inherit;
+            margin: 0 0 8px;
         }
 
         /* Research Interests */
@@ -632,7 +645,7 @@
                     <p class="publication-authors">
                         Atlas Team · <strong>Chongjie Ye</strong> (core contributor)
                     </p>
-                    <p class="publication-summary">Atlas uses one autoregressive diffusion model to synthesize consistent views frame by frame, from reconstructing densely observed scenes to generating worlds from text.</p>
+                    <p class="publication-summary">Atlas treats 3D reconstruction and generation as a single view synthesis problem. Many photos tightly constrain new views of a scene. A single photo leaves parts of the scene to infer, and a text prompt allows for many plausible worlds. The same autoregressive diffusion model spans this range, synthesizing one view at a time for a requested camera pose and using both the original inputs and previously generated views to keep the scene consistent.</p>
                     <div class="publication-links">
                         <a href="https://arxiv.org/abs/2612.12474" class="publication-link" target="_blank" rel="noopener noreferrer">
                             <i class="fas fa-file-pdf"></i> Paper
